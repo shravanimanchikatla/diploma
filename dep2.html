@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Departments - JITS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #F1FAFF;
+      color: #0A4552;
+    }
+
+    /* Header */
+    header {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 30px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: relative;
+      height: 69px;
+      z-index: 1100;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    /* College Logo + Name */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      width: 85px;
+      height: 85px;
+      margin-left: -30px;
+    }
+
+    .college-name .title {
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #2C4F5C;
+      margin: 7px 0 0 30px;
+      line-height: 1.2;
+      font-family: 'Poppins-ExtraBold', Georgia, serif;
+    }
+
+    .college-name .subtitle {
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #616C29;
+      margin: 10px 0 0 -10px;
+      line-height: 1.2;
+      font-family: 'Poppins-ExtraBold', Georgia, serif;
+    }
+
+    .image-4 {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      top:-2px ;
+      left: 600px;
+      object-fit:cover;
+    }
+
+    .image-5 {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      top: -2px;
+      left:490px;
+      object-fit: cover;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      width: 50px;
+      height: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      z-index: 1200;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 5px;
+      width: 100%;
+      background:#005265;
+      border-radius: 3px;
+      transition: all 0.4s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg);
+      transform-origin: center;
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg);
+      transform-origin: center;
+    }
+
+    /* Side Navigation */
+    .side-nav {
+      position: fixed;
+      top: 69px; /* below header */
+      left: 0;
+      width: 220px;
+      height: calc(100% - 69px);
+      background: #005265;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+      z-index: 1000;
+      overflow: hidden;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .side-nav a {
+      display: block;
+      padding: 15px 20px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 20px;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.3s ease;
+    }
+
+    .side-nav.show {
+      transform: translateX(0);
+    }
+
+    .side-nav.show a {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .side-nav.show a:nth-child(1) { transition-delay: 0.05s; }
+    .side-nav.show a:nth-child(2) { transition-delay: 0.10s; }
+    .side-nav.show a:nth-child(3) { transition-delay: 0.15s; }
+    .side-nav.show a:nth-child(4) { transition-delay: 0.20s; }
+
+    .side-nav a:hover {
+      background: #43c1d2;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      z-index: 900;
+      transition: opacity 0.4s ease;
+    }
+
+    .overlay.show {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Page Heading */
+    .page-heading {
+      text-align: center;
+      font-size: 48px;
+      font-weight: 800;
+      margin: 40px 0;
+    }
+
+    /* Accordion / Department List */
+    .departments {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .dept {
+      background: linear-gradient(90deg, #75BDCA 70%, #385A61 100%);
+      color: white;
+      margin: 15px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .dept-header {
+      padding: 20px;
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dept-header:hover {
+      background: linear-gradient(90deg, #74B9C7 75%, #2C4F5C 100%);
+    }
+
+    .dept-content {
+      display: none;
+      flex-direction: column;
+      background: rgba(0,0,0,0.05);
+    }
+
+    .dept-content a {
+      padding: 15px 25px;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #0A4552;
+      background: #E6F5F8;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .dept-content a:hover {
+      background: #d2eef2;
+    }
+
+    /* Extra Dept Info */
+    .dept-extra {
+      max-width: 1200px;
+      margin: 40px auto;
+      font-size: 20px;
+      text-align: justify;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    /* Info Sections */
+    .info-sections {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .info-box {
+      width: 300px;
+      background: #f8f8f8;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .info-box img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .info-box:hover {
+      transform: scale(1.05);
+    }
+
+    .info-box p {
+      margin-top: 15px;
+      font-size: 22px;
+      color: #0b6775;
+    }
+.social-bar {
+  position: fixed;        /* stays in one place */
+  top: 40%;               /* vertically centered */
+  right: 0px;            /* space from right side */
+  display: flex;
+  flex-direction: column; /* stack vertically */
+  gap: 15px;              /* spacing between icons */
+  z-index: 1000;
+}
+
+.social-bar a {
+  width: 50px;
+  height: 50px;
+  background: #0a4552;   /* background color */
+  color: white;          /* icon color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;   /* rounded corners */
+  font-size: 24px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-bar a:hover {
+  background: #49c8df;   /* change color on hover */
+  transform: scale(1.1); /* zoom effect */
+}
+
+/* Footer - vertical links */
+/* Footer */
+.footer {
+  background: #005265;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0 0 15px 0;
+  font-size: 20px;font-weight: 300;    
+    font-family: 'Poppins-ExtraBold', Georgia, serif;
+}
+
+/* Horizontal links */
+.footer-links {
+  display: flex;
+  justify-content: space-between; /* Left - Center - Right */
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 300;    
+  font-size: 20px;
+    font-family: 'Poppins-ExtraBold', Georgia, serif;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+#backToTop {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 50px;
+  height: 50px;
+  z-index: 1000;
+  background-color: #005265;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;   /* center vertically */
+  justify-content: center; /* center horizontally */
+}
+
+#backToTop img {
+  width: 28px;    /* arrow size */
+  height: 28px;
+  
+  filter: invert(100%); /* make black arrow white */
+  margin: 0; /* remove any margin */
+}
+
+
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .side-nav {
+        width: 70%;
+      }
+      .side-nav a {
+        font-size: 20px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="img/logo.jpg" alt="College Logo">
+      <div class="college-name">
+        <div class="title">JYOTHISHMATHI</div>
+        <div class="subtitle">Institute of Technology and Science</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <img class="image-5" src="img/logo2.png" alt="NBA Logo" />
+      <img class="image-4" src="img/logo3.jpg" alt="NAAC Logo" />
+    </div>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <!-- Side Navigation -->
+  <nav class="side-nav" id="sideNav">
+    <a href="home.html">Home</a>
+    <a href="aboutus.html">About Us</a>
+     <a href="#">Department</a>
+    <a href="#">Faculty</a>
+      <a href="acilities.html">Facilities</a>
+        <a href="#">Announcements</a>
+          <a href="#">Login</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Page Heading -->
+  <h1 class="page-heading">DEPARTMENTS</h1>
+
+  <!-- Departments Section -->
+  <div class="departments">
+    <div class="dept">
+      <div class="dept-header">Computer Science and Engineering <span>▼</span></div>
+      <div class="dept-content">
+        <a href="csehome.html">Home</a>
+        <a href="csevision.html">Vision and Mission</a>
+        <a href="csec.html">Course Structure & Syllabus</a>
+        <a href="cselab.html">Laboratories</a>
+      </div>
+    </div>
+
+    <div class="dept">
+      <div class="dept-header">Electronics & Communication Engineering <span>▼</span></div>
+      <div class="dept-content">
+        <a href="ecehome.html">Home</a>
+        <a href="ecevision.html">Vision and Mission</a>
+        <a href="ecec.html">Course Structure & Syllabus</a>
+        <a href="ecelab.html">Laboratories</a>
+      </div>
+    </div>
+
+    <div class="dept">
+      <div class="dept-header">Electrical and Electronics Engineering <span>▼</span></div>
+      <div class="dept-content">
+        <a href="eeehome.html">Home</a>
+        <a href="eeevision.html">Vision and Mission</a>
+        <a href="eeec.html">Course Structure & Syllabus</a>
+        <a href="eeelab.html">Laboratories</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="dept-extra">
+    <p>
+          At Jyothishmathi Institute of Technology & Science, every department plays a vital role in shaping the future of our students by providing strong academic foundations, hands-on learning, and exposure to the latest technological advancements. The institution emphasizes a holistic approach to education, ensuring that students not only gain technical expertise but also develop problem-solving abilities, teamwork, leadership, and communication skills. With modern laboratories, advanced infrastructure, and a team of highly qualified faculty, each department is committed to fostering an environment of innovation, creativity, and research. Students are encouraged to participate in seminars, workshops, and industry collaborations that enhance their practical knowledge and prepare them to meet real-world challenges. Together, all departments work with the vision of creating responsible engineers and professionals who contribute meaningfully to the growth of society and the nation.
+
+    </p>
+  </div>
+
+  <div class="info-sections">
+    <div class="info-box">
+      <img src="img/college_1.jpg" alt="Section 1">
+      <p>Computer Science and Engineering</p>
+    </div>
+    <div class="info-box">
+      <img src="img/college_2.jpg" alt="Section 2">
+      <p>Electronics and Communication Engineering</p>
+    </div>
+    <div class="info-box">
+      <img src="img/college_3.jpg" alt="Section 3">
+      <p>Electrical and Electronics Engineering</p>
+    </div>
+  </div>
+  <!-- Social Media Icons -->
+<div class="social-bar">
+  <a href="https://www.facebook.com/jyothishmathigroupofinstitutions" target="_blank"><i class="fab fa-facebook-f"></i></a>
+  <a href="https://www.instagram.com/jyothishmathi.institutions?igsh=MXIwZDhnMnBoNWt5bQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.linkedin.com/company/jyothishmathi-group-of-institutions/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+</div>
+<!-- Back to Top Button with White Arrow Image -->
+<button id="backToTop" title="Go to top">
+  <img src="img/arrow.png" alt="Back to Top">
+</button>
+
+<!-- Font Awesome Link (add in <head>) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+<!-- Footer -->
+<footer class="footer">
+  <p>Copyright © 2021 Jyothishmathi Institute of Technology and Science</p>
+  <div class="footer-links">
+    <a href="privacy.html" class="left">Privacy Policy</a>
+    <a href="terms.html" class="center">Terms & Conditions</a>
+    <a href="refund.html" class="right">Refund/Cancellation Policy</a>
+  </div>
+</footer>
+
+
+
+  <!-- Scripts -->
+  <script>
+    // Accordion
+    const headers = document.querySelectorAll(".dept-header");
+    headers.forEach(header => {
+      header.addEventListener("click", () => {
+        const content = header.nextElementSibling;
+        content.style.display = content.style.display === "flex" ? "none" : "flex";
+      });
+    });
+
+    // Hamburger & Sidebar
+    const hamburger = document.getElementById("hamburger");
+    const sideNav = document.getElementById("sideNav");
+    const overlay = document.getElementById("overlay");
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      sideNav.classList.toggle("show");
+      overlay.classList.toggle("show");
+    });
+
+    overlay.addEventListener("click", () => {
+      hamburger.classList.remove("active");
+      sideNav.classList.remove("show");
+      overlay.classList.remove("show");
+    });
+    // Back to Top
+    const backToTopBtn = document.getElementById("backToTop");
+
+    window.onscroll = function() {
+      backToTopBtn.style.display = (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) ? "block" : "none";
+    };
+
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  </script>
+
+</body>
+</html>

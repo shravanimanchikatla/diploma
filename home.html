@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jyothishmathi Institute of Technology and Science</title>
+
+  <!-- Font Awesome for Social Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Full-page gradient background */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 300%;
+      height: 300%;
+      background: conic-gradient(
+        from 0deg,
+        #F1FAFF,
+        #80e4f1,
+        #509696,
+        #F1FAFF
+      );
+      transform: translate(-50%, -50%);
+      filter: blur(200px);
+      z-index: -1;
+    }
+
+    /* Header */
+    header {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 30px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: relative;
+      height: 69px;
+      z-index: 1100;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 15px; }
+
+    .logo { display: flex; align-items: center; gap: 15px; }
+    .logo img { width: 85px; height: 85px; margin-left: -30px; }
+
+    .college-name .title {
+      font-size: 28px; font-weight: 900; text-transform: uppercase;
+      color: #2C4F5C; margin: 7px 0 0 30px; line-height: 1.2;
+      font-family: 'Poppins-ExtraBold', Georgia, serif;
+    }
+    .college-name .subtitle {
+      font-size: 16px; font-weight: 600; text-transform: uppercase;
+      color: #616C29; margin: 10px 0 0 -10px; line-height: 1.2;
+      font-family: 'Poppins-ExtraBold', Georgia, serif;
+    }
+    .image-4 { position: absolute; width: 90px; height: 90px; top: -2px; left: 600px; object-fit: cover; }
+    .image-5 { position: absolute; width: 90px; height: 90px; top: -2px; left: 490px; object-fit: cover; }
+
+    .hamburger { width: 50px; height: 40px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; z-index: 1200; }
+    .hamburger span { display: block; height: 5px; width: 100%; background: #005265; border-radius: 3px; transition: all 0.4s ease; }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg); transform-origin: center; }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg); transform-origin: center; }
+
+    /* Sidebar */
+    .side-nav { position: fixed; top: 69px; left: 0; width: 220px; height: calc(100% - 69px); background: #005265; border-radius: 0 8px 8px 0; box-shadow: 4px 0 15px rgba(0,0,0,0.3); transform: translateX(-100%); transition: transform 0.4s ease; z-index: 1000; overflow: hidden; padding-top: 20px; display: flex; flex-direction: column; }
+    .side-nav a { display: block; padding: 15px 20px; text-decoration: none; color: #fff; font-size: 20px; opacity: 0; transform: translateX(-20px); transition: all 0.3s ease; }
+    .side-nav.show { transform: translateX(0); }
+    .side-nav.show a { opacity: 1; transform: translateX(0); }
+    .side-nav a:hover { background: #43c1d2; }
+
+    .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; z-index: 900; transition: opacity 0.4s ease; }
+    .overlay.show { display: block; opacity: 1; }
+
+    /* Hero */
+    .hero { position: relative; text-align: center; }
+    .hero img { width: 100%; height: 400px; display: block; }
+    .welcome-container { display: flex; align-items: center; justify-content: space-between; gap: 40px; max-width: 90%; margin: 40px auto; }
+    .welcome { flex: 1; text-align: left; }
+    .welcome h2 { font-size: 64px; font-weight: 700; margin: 0; color: #005265; }
+    .welcome h3 { font-size: 36px; font-weight: 700; color: #616C29; margin-top: 0; max-width: 500px; }
+    .about { flex: 1; font-size: 24px; font-weight: 700; color: #005265; text-align: left; line-height: 1.6; }
+    .about-extra { font-size: 24px; font-weight: 700; line-height: 1.8; text-align: justify; color: #005265; }
+
+    /* Gallery */
+    .gallery { display: flex; justify-content: center; gap: 40px; margin: 60px 0; flex-wrap: wrap; }
+    .gallery img { width: 300px; height: 300px; border-radius: 20px; object-fit: cover; }
+
+    /* Contact */
+    .contact { padding: 80px 100px; color: white; display: flex; justify-content: space-between; align-items: center; gap: 50px; }
+    .contact h2 { font-size: 36px; font-weight: 700; color: #E5FD11; }
+    .contact p { font-size: 20px; font-weight: 300; line-height: 1.5; margin: 20px 0; }
+    .contact .logo-section { display: flex; align-items: center; gap: 20px; }
+    .contact .logo-section img { width: 150px; }
+
+    /* F* Footer */
+    .footer { background: #005265; color: white; padding: 20px; text-align: center; margin-top: 50px; }
+    .footer p { margin: 0 0 15px 0; font-size: 20px; font-weight: 300; }
+    .footer-links { display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto; }
+    .footer-links a { color: white; text-decoration: none; font-size: 20px; }
+    .footer-links a:hover { text-decoration: underline; }
+
+
+    /* Social Bar */
+    .social-bar { position: fixed; top: 40%; right: 0; display: flex; flex-direction: column; gap: 15px; z-index: 1000; }
+    .social-bar a { width: 50px; height: 50px; background: #0a4552; color: white; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 24px; text-decoration: none; transition: all 0.3s ease; }
+    .social-bar a:hover { background: #49c8df; transform: scale(1.1); }
+
+    /* Back to Top */
+ /* Back to Top Button */
+#backToTop {
+  display: none;               /* hidden by default */
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 55px;
+  height: 55px;
+  border: none;
+  border-radius: 50%;
+  background-color: #003366;   /* fallback color behind arrow */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.3s ease-in-out;
+}
+
+#backToTop img {
+  width: 24px;
+  height: 24px;
+  filter: invert(1); /* makes black arrow.png turn white */
+}
+
+#backToTop.show {
+  display: flex;  /* flex keeps arrow centered */
+  opacity: 1;
+}
+
+#backToTop.hide {
+  opacity: 0;
+}
+
+ 
+
+
+    @media (max-width: 768px) {
+      .side-nav { width: 70%; }
+      .welcome h2 { font-size: 36px; }
+      .welcome h3 { font-size: 20px; }
+      .contact { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="img/logo.jpg" alt="College Logo">
+      <div class="college-name">
+        <div class="title">JYOTHISHMATHI</div>
+        <div class="subtitle">Institute of Technology and Science</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <img class="image-5" src="img/logo2.png" alt="NBA Logo" />
+      <img class="image-4" src="img/logo3.jpg" alt="NAAC Logo" />
+    </div>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="side-nav" id="sideNav">
+    <a href="#">Home</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="dep2.html">Departments</a>
+    <a href="#">Faculty</a>
+    <a href="acilities.html">Facilities</a>
+    <a href="#">Announcements</a>
+    <a href="#">Login</a>
+    <a href="#">Contact Us</a>
+  </nav>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="img/jyothishmathi-institute-of-technology-science-karimnagar.jpg" alt="Campus">
+    <div class="welcome-container">
+      <div class="welcome">
+        <h2>Welcome to</h2>
+        <h3>Jyothishmathi Institute of Technology and Science</h3>
+      </div>
+      <div class="about">
+        <p>Jyothishmathi Institute of Technology and Science began its journey of excellence in the year 1997 as a self-financial Engineering college under Shalini Vidya Samithi, Karimnagar with a vision of providing technical education to the rural students</p>
+      </div>
+    </div>
+    <p class="about-extra">
+      Jyothishmathi has made meteoric progress during the last 22 years in teaching learning process and thrived into one of the top btech colleges in Telangana State. The management of Jyothishmathi is zestful and enlightened. It believes in providing a quality and holistic engineering education through a combination of experienced faculty, innovative programs & course work, industry and institute collaboration in providing research and employment opportunities on campus.
+
+Jyothishmathi is driven by a brilliant team of faculty who contribute to balancing excellence in their fields with a dedication to their students. Many students secured University ranks bringing laurels to the institution. This institution is the most preferred choice of students, parents, faculty and industry and proved itself as a rolemodel in Technical Education.
+    </p>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery">
+    <img src="img/college_1.jpg" alt="Gallery 1">
+    <img src="img/college_2.jpg" alt="Gallery 2">
+    <img src="img/college_3.jpg" alt="Gallery 3">
+  </section>
+
+  <!-- Contact -->
+  <section class="contact">
+    <div class="logo-section">
+      <img src="img/logo.jpg" alt="Logo">
+      <div>
+        <h3>JYOTHISHMATHI</h3>
+        <h4>INSTITUTE OF TECHNOLOGY AND SCIENCE</h4>
+      </div>
+    </div>
+    <div class="right-info">
+      <h2>Get in Touch:</h2>
+      <p>Jyothishmathi Institute of Technology and Science</p>
+      <p>JITS Rd, Ramakrishna Colony, Karimnagar, Telangana 505527</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Copyright © 2021 Jyothishmathi Institute of Technology and Science</p>
+    <div class="footer-links">
+      <a href="privacy.html" class="left">Privacy Policy</a>
+      <a href="terms.html" class="center">Terms & Conditions</a>
+      <a href="refund.html" class="right">Refund/Cancellation Policy</a>
+    </div>
+  </footer>
+
+  <!-- Social Media Bar -->
+  <div class="social-bar">
+    <a href="https://www.facebook.com/jyothishmathigroupofinstitutions" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/jyothishmathi.institutions" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.linkedin.com/company/jyothishmathi-group-of-institutions/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" title="Go to top">
+    <img src="img/arrow.png" alt="Back to Top">
+  </button>
+
+  <!-- Script -->
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const sideNav = document.getElementById("sideNav");
+    const overlay = document.getElementById("overlay");
+    const backToTopBtn = document.getElementById("backToTop");
+
+    // Sidebar toggle
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      sideNav.classList.toggle("show");
+      overlay.classList.toggle("show");
+    });
+    overlay.addEventListener("click", () => {
+      hamburger.classList.remove("active");
+      sideNav.classList.remove("show");
+      overlay.classList.remove("show");
+    });
+
+   window.onscroll = function() {
+  if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+    backToTopBtn.classList.add("show");
+    backToTopBtn.classList.remove("hide");
+  } else {
+    backToTopBtn.classList.add("hide");
+    backToTopBtn.classList.remove("show");
+  }
+};
+
+
+    // Smooth scroll top
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+
+</body>
+</html>

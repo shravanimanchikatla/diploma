@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratories - JITS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #F1FAFF;
+      color: #0A4552;
+    }
+
+    /* Header */
+    header {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 30px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: relative;
+      height: 69px;
+      z-index: 1100;
+    }
+    .header-right { display: flex; align-items: center; gap: 15px; }
+    .logo { display: flex; align-items: center; gap: 15px; }
+    .logo img { width: 85px; height: 85px; margin-left: -30px; }
+    .college-name .title { font-size: 28px; font-weight: 900; text-transform: uppercase; color: #2C4F5C; margin: 7px 0 0 30px; line-height: 1.2; font-family: 'Poppins-ExtraBold', Georgia, serif; }
+    .college-name .subtitle { font-size: 16px; font-weight: 600; text-transform: uppercase; color: #616C29; margin: 10px 0 0 -10px; line-height: 1.2; font-family: 'Poppins-ExtraBold', Georgia, serif; }
+    .image-4, .image-5 { position: absolute; width: 90px; height: 90px; top: 0; object-fit: cover; }
+    .image-4 { left: 600px; }
+    .image-5 { left: 490px; }
+
+    /* Hamburger */
+    .hamburger {
+      width: 50px; height: 40px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; z-index: 1200;
+    }
+    .hamburger span { display: block; height: 5px; width: 100%; background:#005265; border-radius: 3px; transition: all 0.4s ease; }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg); transform-origin: center; }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg); transform-origin: center; }
+
+    /* Side Navigation */
+    .side-nav {
+      position: fixed;
+      top: 69px;
+      left: 0;
+      width: 220px;
+      height: calc(100% - 69px);
+      background: #005265;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+      z-index: 1000;
+      overflow: hidden;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .side-nav a {
+      display: block;
+      padding: 15px 20px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 20px;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.3s ease;
+    }
+    .side-nav.show { transform: translateX(0); }
+    .side-nav.show a { opacity: 1; transform: translateX(0); }
+    .side-nav.show a:nth-child(1) { transition-delay: 0.05s; }
+    .side-nav.show a:nth-child(2) { transition-delay: 0.10s; }
+    .side-nav.show a:nth-child(3) { transition-delay: 0.15s; }
+    .side-nav.show a:nth-child(4) { transition-delay: 0.20s; }
+    .side-nav.show a:nth-child(5) { transition-delay: 0.25s; }
+    .side-nav.show a:nth-child(6) { transition-delay: 0.30s; }
+    .side-nav.show a:nth-child(7) { transition-delay: 0.35s; }
+    .side-nav.show a:nth-child(8) { transition-delay: 0.40s; }
+    .side-nav a:hover { background: #43c1d2; }
+
+    /* Overlay */
+    .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; z-index: 900; transition: opacity 0.4s ease; }
+    .overlay.show { display: block; opacity: 1; }
+
+    /* Main Content */
+    .content {
+      margin: 90px auto;
+      max-width: 900px;
+      padding: 30px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .content h1 { font-size: 40px; color: #005265; margin-bottom: 20px;  font-family: 'Poppins-ExtraBold' }
+    .content p { font-size: 20px; line-height: 1.7; margin-bottom: 15px; text-align: justify;  font-family: 'Poppins'}
+
+    /* Footer */
+    .footer { background: #005265; color: white; padding: 20px; text-align: center; margin-top: 40px; }
+    .footer p { margin: 0 0 15px 0; font-size: 20px; font-weight: 300; font-family: 'Poppins-ExtraBold', Georgia, serif; }
+    .footer-links { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 900px; margin: 0 auto; }
+    .footer-links a { color: white; text-decoration: none; font-weight: 300; font-size: 20px; font-family: 'Poppins-ExtraBold', Georgia, serif; }
+    .footer-links a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .side-nav { width: 70%; }
+      .side-nav a { font-size: 20px; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="img/logo.jpg" alt="College Logo">
+      <div class="college-name">
+        <div class="title">JYOTHISHMATHI</div>
+        <div class="subtitle">Institute of Technology and Science</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <img class="image-5" src="img/logo2.png" alt="NBA Logo" />
+      <img class="image-4" src="img/logo3.jpg" alt="NAAC Logo" />
+    </div>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+<!-- Sidebar -->
+  <nav class="side-nav" id="sideNav">
+    <a href="home.html">Home</a>
+    <a href="#">About Us</a>
+    <a href="dep2.html">Departments</a>
+    <a href="#">Faculty</a>
+    <a href="acilities.html">Facilities</a>
+    <a href="#">Announcements</a>
+    <a href="#">Login</a>
+    <a href="#">Contact Us</a>
+  </nav>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main Content -->
+  <main class="content">
+    <h1>Laboratories</h1>
+    <p>
+      Our College is equipped with state-of-the-art laboratories that provide students 
+      with practical exposure to complement their theoretical learning.
+    </p>
+    <p>
+      The labs include facilities for <strong>electrical machines, power electronics, 
+      control systems, microprocessors, digital and analog electronics, and simulation tools</strong>.
+    </p>
+    <p>
+      These well-maintained and regularly upgraded laboratories create an environment for 
+      innovation, research, and hands-on learning, enabling students to gain the technical 
+      skills required for their academic and professional growth.
+    </p>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Copyright © 2025 Jyothishmathi Institute of Technology and Science</p>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="refund.html">Refund & Cancellation</a>
+      <a href="terms.html">Terms & Conditions</a>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const sideNav = document.getElementById("sideNav");
+    const overlay = document.getElementById("overlay");
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      sideNav.classList.toggle("show");
+      overlay.classList.toggle("show");
+    });
+
+    overlay.addEventListener("click", () => {
+      hamburger.classList.remove("active");
+      sideNav.classList.remove("show");
+      overlay.classList.remove("show");
+    });
+  </script>
+
+</body>
+</html>
